@@ -1,20 +1,20 @@
-# Multi-Arm Uplift for Ecommerce Growth and Budget Optimization
+# 电商多臂 Uplift：用户增长与预算优化
 
-Reproducible causal growth project built on Kaggle dataset:
+这是一个基于 Kaggle 数据集构建的、可复现的因果增长项目：
 `davinwijaya/customer-retention`
 
-Modeling layers:
-- Layer A (CausalML): multi-arm uplift scoring and policy generation
-- Layer B (EconML): orthogonal CATE estimation with confidence intervals
+项目采用双建模层：
+- 建模层 A（CausalML）：多营销臂 uplift 打分与策略生成
+- 建模层 B（EconML）：正交化 CATE 估计与置信区间评估
 
-## 1. Problem setup
+## 1. 问题定义
 
-- Dataset: <https://www.kaggle.com/datasets/davinwijaya/customer-retention>
-- Treatment (`offer`): `No Offer` (control), `Discount`, `Buy One Get One`
-- Outcome (`conversion`): binary conversion label
-- Goal: maximize incremental growth/profit under budget constraints
+- 数据集：<https://www.kaggle.com/datasets/davinwijaya/customer-retention>
+- 处理变量（`offer`）：`No Offer`（对照组）、`Discount`、`Buy One Get One`
+- 结果变量（`conversion`）：二分类转化标签
+- 目标：在预算约束下最大化增量增长/增量利润
 
-## 2. Project structure
+## 2. 项目结构
 
 ```text
 ecommerce_multiarm_uplift/
@@ -30,7 +30,7 @@ ecommerce_multiarm_uplift/
     pipeline.py
 ```
 
-## 3. Quick start
+## 3. 快速开始
 
 ```bash
 cd ecommerce_multiarm_uplift
@@ -38,39 +38,39 @@ python -m pip install -r requirements.txt
 python run_pipeline.py
 ```
 
-Default behavior: auto-download data from Kaggle via `kagglehub`.
+默认行为：通过 `kagglehub` 自动从 Kaggle 下载数据。
 
-Use a local CSV path:
+如果你希望使用本地 CSV 路径：
 
 ```bash
 python run_pipeline.py --data-path "C:/path/to/data.csv"
 ```
 
-## 4. Key output files
+## 4. 关键输出文件
 
-Outputs are written to `outputs/<run_name>/`:
+运行结果会写入 `outputs/<run_name>/`：
 
-- `data_description.json`: dataset profile and distributions
-- `imbalance_report.csv`: per-arm class imbalance stats
-- `arm_uplift_metrics.csv`: AUUC/Qini and observed lift by arm
-- `econml_summary.csv`: CATE and confidence interval summary
-- `model_alignment.csv`: alignment of CausalML vs EconML uplift signals
-- `qini_curves.png`: Qini curve plot
-- `test_scored.csv`: per-user uplift scores and policy decisions
-- `run_summary.json`: run config + key policy/value metrics
+- `data_description.json`：数据概况与分布统计
+- `imbalance_report.csv`：各 treatment 臂的类别不平衡统计
+- `arm_uplift_metrics.csv`：各臂 AUUC/Qini 与观测 lift
+- `econml_summary.csv`：CATE 与置信区间摘要
+- `model_alignment.csv`：CausalML 与 EconML uplift 信号一致性
+- `qini_curves.png`：Qini 曲线图
+- `test_scored.csv`：用户级 uplift 分数与策略分配结果
+- `run_summary.json`：运行配置与核心策略/价值指标
 
-## 5. Outcome imbalance handling
+## 5. Outcome 不平衡处理
 
-This project handles outcome imbalance with methods that preserve treatment randomization:
+本项目在不破坏 treatment 随机分配结构的前提下，处理 outcome 不平衡：
 
-- Joint stratified split on `treatment + outcome`
-- Cost-sensitive learning in Layer A:
-  - `XGBClassifier` with moderate positive weighting
+- 对 `treatment + outcome` 做联合分层切分
+- 在建模层 A 使用成本敏感学习：
+  - 使用带适度正类加权的 `XGBClassifier`
   - `scale_pos_weight = clip(sqrt(neg/pos), 1, 3)`
-  - `max_delta_step=1` for stable updates on imbalanced binary labels
-- No over/under-sampling in the default path to avoid distorting treatment assignment
+  - `max_delta_step=1`，提升不平衡二分类下更新稳定性
+- 默认不进行过采样/欠采样，避免扭曲 treatment 分配机制
 
-## 6. Run with custom business assumptions
+## 6. 使用自定义业务假设运行
 
 ```bash
 python run_pipeline.py \
