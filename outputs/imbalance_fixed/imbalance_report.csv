@@ -1,0 +1,4 @@
+arm,count,positive_rate,positive_count,negative_count,neg_to_pos_ratio,is_outcome_imbalanced
+Buy One Get One,21387,0.151400383410483,3238,18149,5.605003088326127,True
+Discount,21307,0.18275684047496127,3894,17413,4.471751412429379,True
+No Offer,21306,0.10616727682343002,2262,19044,8.419098143236074,True

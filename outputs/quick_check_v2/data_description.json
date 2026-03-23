@@ -1,0 +1,45 @@
+{
+  "num_rows": 64000,
+  "num_columns": 9,
+  "columns": [
+    "recency",
+    "history",
+    "used_discount",
+    "used_bogo",
+    "zip_code",
+    "is_referral",
+    "channel",
+    "offer",
+    "conversion"
+  ],
+  "missing_by_column": {
+    "recency": 0,
+    "history": 0,
+    "used_discount": 0,
+    "used_bogo": 0,
+    "zip_code": 0,
+    "is_referral": 0,
+    "channel": 0,
+    "offer": 0,
+    "conversion": 0
+  },
+  "treatment_distribution": {
+    "Buy One Get One": 21387,
+    "Discount": 21307,
+    "No Offer": 21306
+  },
+  "treatment_distribution_ratio": {
+    "Buy One Get One": 0.334171875,
+    "Discount": 0.332921875,
+    "No Offer": 0.33290625
+  },
+  "outcome_distribution": {
+    "0": 54606,
+    "1": 9394
+  },
+  "outcome_distribution_ratio": {
+    "0": 0.85321875,
+    "1": 0.14678125
+  },
+  "overall_conversion_rate": 0.14678125
+}

@@ -1,0 +1,117 @@
+{
+  "config": {
+    "dataset_id": "davinwijaya/customer-retention",
+    "data_filename": "data.csv",
+    "local_data_path": null,
+    "output_dir": "outputs/imbalance_fixed",
+    "treatment_col": "offer",
+    "outcome_col": "conversion",
+    "control_name": "No Offer",
+    "test_size": 0.3,
+    "random_state": 42,
+    "conversion_value": 80.0,
+    "budget": 20000.0,
+    "treatment_cost": {
+      "Discount": 1.5,
+      "Buy One Get One": 2.5
+    },
+    "econml_n_estimators": 120,
+    "econml_min_samples_leaf": 30,
+    "econml_max_depth": 10,
+    "ci_alpha": 0.1,
+    "ci_sample_size": 4000
+  },
+  "data_path": "C:\\Users\\13692\\.cache\\kagglehub\\datasets\\davinwijaya\\customer-retention\\versions\\1\\data.csv",
+  "num_rows": 64000,
+  "num_train": 44800,
+  "num_test": 19200,
+  "treatment_groups": [
+    "Buy One Get One",
+    "Discount"
+  ],
+  "best_arm_agreement_causalml_vs_econml": 0.8275,
+  "data_description": {
+    "num_rows": 64000,
+    "num_columns": 9,
+    "columns": [
+      "recency",
+      "history",
+      "used_discount",
+      "used_bogo",
+      "zip_code",
+      "is_referral",
+      "channel",
+      "offer",
+      "conversion"
+    ],
+    "missing_by_column": {
+      "recency": 0,
+      "history": 0,
+      "used_discount": 0,
+      "used_bogo": 0,
+      "zip_code": 0,
+      "is_referral": 0,
+      "channel": 0,
+      "offer": 0,
+      "conversion": 0
+    },
+    "treatment_distribution": {
+      "Buy One Get One": 21387,
+      "Discount": 21307,
+      "No Offer": 21306
+    },
+    "treatment_distribution_ratio": {
+      "Buy One Get One": 0.334171875,
+      "Discount": 0.332921875,
+      "No Offer": 0.33290625
+    },
+    "outcome_distribution": {
+      "0": 54606,
+      "1": 9394
+    },
+    "outcome_distribution_ratio": {
+      "0": 0.85321875,
+      "1": 0.14678125
+    },
+    "overall_conversion_rate": 0.14678125
+  },
+  "imbalance_handling": {
+    "split_stratification": "treatment + outcome joint strata",
+    "causalml_outcome_model": "XGBoost cost-sensitive learner",
+    "causalml_scale_pos_weight": "sqrt(neg/pos), clipped to [1, 3]",
+    "note": "No over/under-sampling was used; treatment assignment distribution is preserved."
+  },
+  "policy_summary": {
+    "budget": 20000.0,
+    "conversion_value": 80.0,
+    "predicted_unconstrained": {
+      "selected_count": 18113,
+      "expected_total_uplift": 2789.712655197829,
+      "expected_total_profit": 191375.51241582632,
+      "expected_total_cost": 31801.5,
+      "arm_distribution": {
+        "Discount": 13481,
+        "Buy One Get One": 4632,
+        "No Offer": 1087
+      }
+    },
+    "predicted_budgeted": {
+      "selected_count": 11842,
+      "expected_total_uplift": 2214.966520793736,
+      "expected_total_profit": 157198.32166349888,
+      "expected_total_cost": 19999.0,
+      "arm_distribution": {
+        "Discount": 9606,
+        "No Offer": 7358,
+        "Buy One Get One": 2236
+      }
+    },
+    "ips_estimates": {
+      "policy_unconstrained": 0.17476392716581515,
+      "policy_budgeted": 0.15465443088149466,
+      "all_control": 0.10622653316645807,
+      "uplift_unconstrained_vs_control": 0.06853739399935709,
+      "uplift_budgeted_vs_control": 0.0484278977150366
+    }
+  }
+}
